@@ -1,96 +1,530 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Welcome to Firebase Hosting</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css"
-    integrity="sha384-zCbKRCUGaJDkqS1kPbPd7TveP5iyJE0EjAuZQTgFLD2ylzuqKfdKlfG/eSrtxUkn" crossorigin="anonymous">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat&family=Quicksand:wght@600&family=Raleway:wght@800&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="Login.css">
-  <script src="https://kit.fontawesome.com/1fde30a71e.js" crossorigin="anonymous"></script>
+  <meta charset="UTF-8" />
+  <title>dorksense</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <!-- update the version number as needed -->
-  <script defer src="/__/firebase/9.8.3/firebase-app-compat.js"></script>
-  <!-- include only the Firebase features as you need -->
-  <script defer src="/__/firebase/9.8.3/firebase-auth-compat.js"></script>
-  <script defer src="/__/firebase/9.8.3/firebase-database-compat.js"></script>
-  <script defer src="/__/firebase/9.8.3/firebase-firestore-compat.js"></script>
-  <script defer src="/__/firebase/9.8.3/firebase-functions-compat.js"></script>
-  <script defer src="/__/firebase/9.8.3/firebase-messaging-compat.js"></script>
-  <script defer src="/__/firebase/9.8.3/firebase-storage-compat.js"></script>
-  <script defer src="/__/firebase/9.8.3/firebase-analytics-compat.js"></script>
-  <script defer src="/__/firebase/9.8.3/firebase-remote-config-compat.js"></script>
-  <script defer src="/__/firebase/9.8.3/firebase-performance-compat.js"></script>
-  <!-- 
-      initialize the SDK after all desired features are loaded, set useEmulator to false
-      to avoid connecting the SDK to running emulators.
-    -->
-  <script defer src="/__/firebase/init.js?useEmulator=true"></script>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#050008",
+            acid: "#D9FF00",
+            glitch: "#FF00B8",
+            code: "#00FFE0",
+            concrete: "#F5F5F5",
+            wire: "#2B2B2B"
+          },
+          fontFamily: {
+            dork: ["system-ui", "-apple-system", "BlinkMacSystemFont", "Inter", "sans-serif"]
+          },
+          boxShadow: {
+            brutal: "6px 6px 0px #000",
+            brutalLg: "10px 10px 0px #000"
+          },
+          keyframes: {
+            tilt: {
+              "0%, 100%": { transform: "rotate(-1deg)" },
+              "50%": { transform: "rotate(1deg)" }
+            },
+            floaty: {
+              "0%, 100%": { transform: "translateY(0px)" },
+              "50%": { transform: "translateY(-8px)" }
+            },
+            flicker: {
+              "0%, 18%, 22%, 25%, 53%, 57%, 100%": {
+                opacity: "1",
+                filter: "drop-shadow(0 0 6px #00FFE0)"
+              },
+              "20%, 24%, 55%": {
+                opacity: "0.25",
+                filter: "none"
+              }
+            },
+            dash: {
+              "0%": { strokeDashoffset: "1000" },
+              "100%": { strokeDashoffset: "0" }
+            }
+          },
+          animation: {
+            "tilt-slow": "tilt 12s infinite linear",
+            "floaty-slow": "floaty 9s infinite ease-in-out",
+            flicker: "flicker 3s infinite both",
+            dash: "dash 3s ease-out forwards"
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background: radial-gradient(circle at top left, #1a1030 0, #050008 45%, #000 100%);
+    }
+    ::selection {
+      background: #d9ff00;
+      color: #050008;
+    }
+  </style>
 </head>
+<body class="font-dork text-concrete bg-transparent min-h-screen overflow-x-hidden">
 
-<body>
+  <!-- Neon grid background -->
+  <div class="pointer-events-none fixed inset-0 z-0 opacity-30 mix-blend-screen" aria-hidden="true">
+    <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="presentation">
+      <defs>
+        <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+          <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#2b2b2b" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#grid)" />
+      <line x1="0" y1="50%" x2="100%" y2="50%" stroke="#00FFE0" stroke-width="1" stroke-dasharray="6 10" />
+    </svg>
+  </div>
 
-  <div class="wrapper fadeInDown">
-    <div id="formContent">
-      <!-- Tabs Titles -->
-
-      <!-- Icon -->
-      <div class="fadeIn first mt">
-        <img src="https://midulcecompania.s01.eixel.com/ext/resources/img/logo.png?t=1632742394" style="width: 125px;"
-          id="icon" />
-      </div>
-
-      <!-- Login Form -->
-      <form id="singup-form">
-        <input type="text" id="email" class="fadeIn second" name="login" placeholder="Usuario" required>
-        <input type="password" id="password" class="fadeIn third" name="login" placeholder="Contraseña" required>
-        <input type="submit" class="fadeIn fourth" value="Iniciar sesión" id="quickstart-sign-in">
-      </form>
-
-      <!-- Remind Passowrd -->
-      <div id="formFooter">
-        <a class="underlineHover" href="#">Crear Usuario</a>
-      </div>
-
+  <!-- Left brutalist rail nav -->
+  <nav class="fixed z-40 left-0 top-0 h-screen w-16 bg-ink/90 border-r border-wire flex flex-col items-center justify-between py-6" aria-label="Section navigation">
+    <div class="w-10 h-10 bg-acid text-ink flex items-center justify-center text-xs font-bold uppercase tracking-tight shadow-brutal">
+      ds
     </div>
-  </div>
+    <div class="flex flex-col gap-4 items-center">
+      <a href="#hero" class="group" aria-label="Hero section">
+        <span class="block w-2 h-2 rounded-full bg-concrete group-hover:bg-acid transition"></span>
+      </a>
+      <a href="#about" class="group" aria-label="About section">
+        <span class="block w-2 h-8 bg-wire group-hover:bg-glitch transition"></span>
+      </a>
+      <a href="#lab" class="group" aria-label="Lab section">
+        <span class="block w-2 h-8 bg-wire group-hover:bg-code transition"></span>
+      </a>
+      <a href="#stack" class="group" aria-label="Stack section">
+        <span class="block w-2 h-8 bg-wire group-hover:bg-acid transition"></span>
+      </a>
+      <a href="#contact" class="group" aria-label="Contact section">
+        <span class="block w-2 h-2 rounded-full bg-concrete group-hover:bg-glitch transition"></span>
+      </a>
+    </div>
+    <div class="flex flex-col items-center gap-1 text-[0.6rem] uppercase tracking-[0.2em]">
+      <span class="-rotate-90 text-wire">scroll</span>
+    </div>
+  </nav>
 
-  <button class="mdl-button mdl-js-button mdl-button--raised" id="quickstart-sign-up" name="signup">Sign
-    Up</button>
-  &nbsp;&nbsp;&nbsp;
-  <button class="mdl-button mdl-js-button mdl-button--raised" disabled id="quickstart-verify-email"
-    name="verify-email">Send Email Verification</button>
-  &nbsp;&nbsp;&nbsp;
-  <button class="mdl-button mdl-js-button mdl-button--raised" id="quickstart-password-reset" name="verify-email">Send
-    Password Reset Email</button>
+  <!-- MAIN -->
+  <main class="relative z-10 ml-16">
 
-  <!-- Container where we'll display the user details -->
-  <div class="quickstart-user-details-container" hidden>
-    Firebase sign-in status: <span id="quickstart-sign-in-status">Unknown</span>
-    <div>Firebase auth <code>currentUser</code> object value:</div>
-    <pre><code id="quickstart-account-details">null</code></pre>
-  </div>
-  </div>
-  </div>
+    <!-- HERO -->
+    <section id="hero" class="min-h-screen flex items-center">
+      <div class="w-full px-6 sm:px-10 md:px-20 py-16 md:py-24">
+        <div class="grid md:grid-cols-[1.5fr,1fr] gap-10 items-stretch">
 
-  </div>
+          <!-- Left panel -->
+          <div data-animate class="transition-all duration-700 opacity-0 translate-y-6 scale-95 bg-ink/70 border-2 border-concrete shadow-brutalLg p-6 md:p-10 flex flex-col gap-8">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="px-3 py-1 bg-acid text-ink font-semibold uppercase text-xs tracking-widest shadow-brutal">
+                Neobrutalist Lab
+              </span>
+              <span class="text-xs uppercase tracking-[0.2em] text-wire">
+                v0.01 experimental
+              </span>
+            </div>
+
+            <div>
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight uppercase">
+                dork<span class="text-acid animate-flicker">sense</span>
+              </h1>
+              <p class="mt-4 max-w-xl text-sm sm:text-base text-neutral-200">
+                A playground where interface design stops pretending to be polite.
+                Hard edges, loud color, soft motion. Built for people who stare at
+                dev tools more than sunsets.
+              </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <button class="group relative overflow-hidden border-2 border-concrete bg-glitch text-ink font-semibold px-5 py-3 uppercase tracking-wide text-sm shadow-brutal hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none transition">
+                <span class="relative z-10">Enter the Lab</span>
+                <div class="absolute inset-0 bg-ink opacity-0 group-hover:opacity-20 transition"></div>
+              </button>
+              <a href="#lab" class="border-2 border-wire bg-ink px-5 py-3 text-xs sm:text-sm uppercase tracking-widest flex items-center justify-between shadow-brutal hover:bg-wire hover:text-acid transition">
+                <span>Scroll experiments</span>
+                <span class="text-lg" aria-hidden="true">↓</span>
+              </a>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-4 text-[0.7rem] sm:text-[0.75rem] uppercase tracking-wide">
+              <div class="border border-wire bg-ink/70 px-3 py-2 flex flex-col gap-1">
+                <span class="text-wire">Mode</span>
+                <span class="font-semibold text-acid">Hyper brutal</span>
+              </div>
+              <div class="border border-wire bg-ink/70 px-3 py-2 flex flex-col gap-1">
+                <span class="text-wire">Scroll</span>
+                <span class="font-semibold text-code">Tactile smooth</span>
+              </div>
+              <div class="border border-wire bg-ink/70 px-3 py-2 flex flex-col gap-1">
+                <span class="text-wire">Stack</span>
+                <span class="font-semibold text-glitch">Tailwind + JS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right panel -->
+          <div data-animate class="transition-all duration-700 delay-200 opacity-0 translate-y-6 scale-95 flex flex-col gap-6">
+            <div class="relative flex-1 border-2 border-wire bg-ink shadow-brutal overflow-hidden">
+              <!-- Abstract circuit / radar thing -->
+              <svg class="w-full h-full animate-tilt-slow" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="presentation">
+                <rect width="400" height="400" fill="#050008" />
+                <circle cx="200" cy="200" r="160" fill="none" stroke="#D9FF00" stroke-width="4" stroke-dasharray="6 10" />
+                <circle cx="200" cy="200" r="110" fill="none" stroke="#00FFE0" stroke-width="2" stroke-dasharray="4 8" />
+                <circle cx="200" cy="200" r="60" fill="#FF00B8" opacity="0.1" />
+                <line x1="40" y1="40" x2="360" y2="40" stroke="#2B2B2B" stroke-width="2" />
+                <line x1="40" y1="360" x2="360" y2="360" stroke="#2B2B2B" stroke-width="2" />
+                <line x1="40" y1="40" x2="40" y2="360" stroke="#2B2B2B" stroke-width="2" />
+                <line x1="360" y1="40" x2="360" y2="360" stroke="#2B2B2B" stroke-width="2" />
+                <circle cx="200" cy="200" r="6" fill="#D9FF00" />
+                <polyline class="animate-dash" points="80,260 150,140 230,220 320,110"
+                  fill="none"
+                  stroke="#FF00B8"
+                  stroke-width="4"
+                  stroke-linecap="round" />
+              </svg>
+
+              <div class="absolute left-3 top-3 flex gap-2" aria-hidden="true">
+                <span class="w-2 h-2 rounded-full bg-[#ff5f57] shadow"></span>
+                <span class="w-2 h-2 rounded-full bg-[#febc2e] shadow"></span>
+                <span class="w-2 h-2 rounded-full bg-[#28c840] shadow"></span>
+              </div>
+              <div class="absolute bottom-3 left-3 text-[0.65rem] uppercase tracking-[0.2em] text-wire bg-ink/80 px-2 py-1">
+                Visual debugger: aesthetic
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 text-[0.7rem]">
+              <div class="border-2 border-acid bg-ink px-3 py-2 shadow-brutal">
+                <div class="text-wire mb-1 uppercase tracking-[0.2em]">Signal</div>
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-acid">Design glitch</span>
+                  <span class="text-xs text-wire">92%</span>
+                </div>
+              </div>
+              <div class="border-2 border-glitch bg-ink px-3 py-2 shadow-brutal">
+                <div class="text-wire mb-1 uppercase tracking-[0.2em]">Noise</div>
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-glitch">Minimalism</span>
+                  <span class="text-xs text-wire">muted</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-24 md:py-32 px-6 sm:px-10 md:px-20">
+      <div data-animate class="transition-all duration-700 opacity-0 translate-y-6 scale-95 max-w-5xl mx-auto">
+        <div class="flex flex-col md:flex-row gap-8 md:gap-16 items-start">
+          <div class="md:w-1/2">
+            <h2 class="text-2xl sm:text-3xl font-black uppercase mb-4">
+              Why <span class="bg-acid text-ink px-1 shadow-brutal">neobrutalism</span>?
+            </h2>
+            <p class="text-sm sm:text-base text-neutral-200 mb-5">
+              <span class="bg-ink px-1">dorksense</span> is an antidote to soft,
+              rounded, over-optimized UI. We embrace visible structure, bold color, and
+              almost-illegal contrast. The interface should look like you can hear it.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[0.7rem] uppercase tracking-[0.16em]">
+              <div class="border border-wire bg-ink px-3 py-3 shadow-brutal">
+                <div class="text-wire mb-1">Pill 01</div>
+                <div class="font-semibold text-acid">Hard Edges</div>
+              </div>
+              <div class="border border-wire bg-ink px-3 py-3 shadow-brutal">
+                <div class="text-wire mb-1">Pill 02</div>
+                <div class="font-semibold text-glitch">Loud Colors</div>
+              </div>
+              <div class="border border-wire bg-ink px-3 py-3 shadow-brutal">
+                <div class="text-wire mb-1">Pill 03</div>
+                <div class="font-semibold text-code">Soft Motion</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:w-1/2 flex flex-col gap-4">
+            <div class="border-2 border-concrete bg-ink/80 p-4 shadow-brutal">
+              <div class="flex justify-between text-[0.7rem] uppercase tracking-[0.16em] text-wire mb-3">
+                <span>Design Protocol</span>
+                <span>DS–01</span>
+              </div>
+              <ul class="space-y-2 text-sm">
+                <li class="flex gap-2">
+                  <span class="mt-[6px] h-[6px] w-[6px] border border-acid"></span>
+                  <span>Use color like you stole it from a 90s arcade PCB.</span>
+                </li>
+                <li class="flex gap-2">
+                  <span class="mt-[6px] h-[6px] w-[6px] border border-glitch"></span>
+                  <span>Let lines, borders and grids stay visible. No hiding the skeleton.</span>
+                </li>
+                <li class="flex gap-2">
+                  <span class="mt-[6px] h-[6px] w-[6px] border border-code"></span>
+                  <span>Animations must be purposeful: guiding, not decorating.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="border-2 border-wire bg-ink/60 p-4 shadow-brutal text-[0.75rem]">
+              <div class="flex flex-wrap justify-between gap-2 mb-2">
+                <span class="uppercase tracking-[0.2em] text-wire">Scroll log</span>
+                <span id="scroll-percentage" class="text-code font-mono">0% traversed</span>
+              </div>
+              <div class="w-full h-2 bg-wire overflow-hidden" role="presentation">
+                <div id="scroll-bar" class="h-full bg-acid" style="width: 0%;"></div>
+              </div>
+              <p class="mt-3 text-neutral-300">
+                Your scroll is part of the composition. Every pixel reveals another glitch.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB / PANELS -->
+    <section id="lab" class="py-24 md:py-32 px-6 sm:px-10 md:px-20 bg-ink/80 border-y border-wire">
+      <div class="max-w-6xl mx-auto">
+        <div data-animate class="transition-all duration-700 opacity-0 translate-y-6 scale-95 flex flex-col gap-3 mb-10">
+          <div class="flex gap-3 items-center">
+            <span class="text-xs uppercase tracking-[0.2em] text-wire">
+              Experiment grid
+            </span>
+            <span class="w-10 h-[1px] bg-wire"></span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black uppercase">Scrollable artefacts</h2>
+          <p class="max-w-xl text-sm sm:text-base text-neutral-200">
+            Each tile below reacts to your scroll position with subtle but deliberate motion.
+            Think of it as UI fidget toys for your optic nerve.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+
+          <!-- Card 1 -->
+          <article data-animate class="transition-all duration-700 opacity-0 translate-y-6 scale-95 border-2 border-concrete bg-ink shadow-brutal flex flex-col">
+            <div class="p-4 border-b border-wire flex justify-between items-center text-[0.7rem] uppercase tracking-[0.16em]">
+              <span class="text-wire">Panel 01</span>
+              <span class="bg-acid text-ink px-2 py-1 font-semibold shadow-brutal">Color logic</span>
+            </div>
+            <div class="flex-1 p-4 flex flex-col gap-3">
+              <p class="text-sm">
+                Use a very small palette, but push it too far. Here it’s
+                <span class="text-acid">acid</span>, <span class="text-glitch">glitch</span>,
+                and <span class="text-code">code</span> on true black.
+              </p>
+              <div class="flex gap-2 mt-2" aria-hidden="true">
+                <div class="flex-1 h-16 bg-acid"></div>
+                <div class="flex-1 h-16 bg-glitch"></div>
+                <div class="flex-1 h-16 bg-code"></div>
+              </div>
+              <span class="text-[0.65rem] uppercase tracking-[0.2em] text-wire mt-auto">
+                Rule: if it hurts a bit, you’re close.
+              </span>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-animate class="transition-all duration-700 opacity-0 translate-y-6 scale-95 border-2 border-wire bg-ink shadow-brutal flex flex-col">
+            <div class="p-4 border-b border-wire flex justify-between items-center text-[0.7rem] uppercase tracking-[0.16em]">
+              <span class="text-wire">Panel 02</span>
+              <span class="px-2 py-1 border border-glitch text-glitch font-semibold">Motion map</span>
+            </div>
+            <div class="flex-1 p-4 flex flex-col gap-4">
+              <p class="text-sm">
+                Motion is used to indicate hierarchy: what appears later, matters now.
+              </p>
+              <div class="relative mt-1 h-32 bg-ink border border-wire overflow-hidden">
+                <div class="absolute inset-0 flex items-center justify-around">
+                  <div class="w-3 h-16 border border-concrete animate-floaty-slow"></div>
+                  <div class="w-3 h-16 border border-acid animate-floaty-slow" style="animation-delay: 0.2s;"></div>
+                  <div class="w-3 h-16 border border-glitch animate-floaty-slow" style="animation-delay: 0.4s;"></div>
+                </div>
+              </div>
+              <p class="text-[0.7rem] text-neutral-300">
+                Smooth scroll + delayed entry = a tactile sense of sections “locking in”.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-animate class="transition-all duration-700 opacity-0 translate-y-6 scale-95 border-2 border-acid bg-ink shadow-brutal flex flex-col">
+            <div class="p-4 border-b border-wire flex justify-between items-center text-[0.7rem] uppercase tracking-[0.16em]">
+              <span class="text-wire">Panel 03</span>
+              <span class="bg-code text-ink px-2 py-1 font-semibold shadow-brutal">Responsiveness</span>
+            </div>
+            <div class="flex-1 p-4 flex flex-col gap-4">
+              <p class="text-sm">
+                Neobrutalism survives on mobile by stacking cleanly. No hidden features,
+                just reordered blocks.
+              </p>
+              <div class="grid grid-cols-3 gap-1 text-[0.7rem]" aria-hidden="true">
+                <div class="bg-acid text-ink px-2 py-4 flex items-center justify-center">
+                  XS
+                </div>
+                <div class="bg-glitch text-ink px-2 py-4 flex items-center justify-center">
+                  MD
+                </div>
+                <div class="bg-code text-ink px-2 py-4 flex items-center justify-center">
+                  XL
+                </div>
+              </div>
+              <p class="text-[0.7rem] text-neutral-300">
+                Test it: drag your window until the layout snaps into something new.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section id="stack" class="py-24 md:py-32 px-6 sm:px-10 md:px-20">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-[1.4fr,1fr] gap-12 items-start">
+        <div data-animate class="transition-all duration-700 opacity-0 translate-y-6 scale-95">
+          <div class="flex gap-3 items-center mb-3">
+            <span class="w-8 h-8 bg-acid text-ink flex items-center justify-center text-xs font-bold shadow-brutal">
+              //
+            </span>
+            <span class="text-xs uppercase tracking-[0.2em] text-wire">
+              Implementation notes
+            </span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black uppercase mb-4">
+            Stack behind <span class="text-glitch">dorksense</span>
+          </h2>
+          <p class="text-sm sm:text-base text-neutral-200 mb-6">
+            The page is intentionally simple in its tech, loud in its design:
+            just Tailwind over CDN, a bit of vanilla JS for scroll sensing,
+            and some SVGs for flavor.
+          </p>
+
+          <div class="grid md:grid-cols-2 gap-4 text-[0.8rem]">
+            <div class="border-2 border-wire bg-ink/80 p-4 shadow-brutal flex flex-col gap-2">
+              <div class="uppercase tracking-[0.2em] text-wire text-[0.7rem]">Animations</div>
+              <ul class="space-y-1 list-disc list-inside text-neutral-200">
+                <li>IntersectionObserver for reveal on scroll</li>
+                <li>Custom keyframes: <span class="text-acid">tilt</span>, <span class="text-code">floaty</span>, <span class="text-glitch">flicker</span></li>
+                <li>Smooth scroll via <code class="bg-wire px-1">scroll-behavior: smooth;</code></li>
+              </ul>
+            </div>
+            <div class="border-2 border-concrete bg-ink/80 p-4 shadow-brutal flex flex-col gap-2">
+              <div class="uppercase tracking-[0.2em] text-wire text-[0.7rem]">Layout</div>
+              <ul class="space-y-1 list-disc list-inside text-neutral-200">
+                <li>Fixed brutalist rail navigation</li>
+                <li>Grid-based hero with visual panel</li>
+                <li>Sections tuned for mobile-first stacking</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <aside data-animate class="transition-all duration-700 opacity-0 translate-y-6 scale-95 border-2 border-wire bg-ink/80 shadow-brutal flex flex-col gap-4 p-5">
+          <div class="flex justify-between items-center text-[0.7rem] uppercase tracking-[0.2em] text-wire">
+            <span>Dev console</span>
+            <span>ds://debug</span>
+          </div>
+          <div class="bg-black/60 border border-wire p-3 font-mono text-[0.7rem] leading-relaxed overflow-x-auto">
+            <span class="text-acid">&gt;_</span> <span class="text-neutral-300">Neobrutalist boot sequence</span><br />
+            <span class="text-wire">✔</span> <span class="text-neutral-300"> Tailwind CDN loaded</span><br />
+            <span class="text-wire">✔</span> <span class="text-neutral-300"> IntersectionObserver online</span><br />
+            <span class="text-wire">✔</span> <span class="text-neutral-300"> Scroll telemetry streaming</span><br />
+            <span class="text-wire">▢</span> <span class="text-neutral-500"> Minimalism: disabled</span><br />
+            <span class="text-wire">▢</span> <span class="text-neutral-500"> Rounded corners: revoked</span>
+          </div>
+          <p class="text-[0.75rem] text-neutral-300">
+            Drop this layout into any project to add instant visual grit. The JS hooks are minimal
+            and easy to extend, so experiment with more data-driven interactions.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-24 md:py-32 px-6 sm:px-10 md:px-20 bg-ink/80 border-t border-wire">
+      <div class="max-w-4xl mx-auto" data-animate>
+        <div class="flex flex-col gap-6 border-2 border-concrete bg-ink/70 shadow-brutalLg p-6 sm:p-10">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <h2 class="text-2xl sm:text-3xl font-black uppercase">Signal the lab</h2>
+            <span class="text-xs uppercase tracking-[0.2em] text-wire">contact@dorksense.dev</span>
+          </div>
+          <p class="text-sm sm:text-base text-neutral-200 max-w-2xl">
+            Collaborations, prototypes, design experiments — if it involves bending interface conventions
+            without breaking usability, we’re interested. Send a brief and we’ll respond with sketches.
+          </p>
+          <div class="grid sm:grid-cols-3 gap-4 text-[0.75rem] uppercase tracking-[0.2em]">
+            <div class="border border-wire bg-ink/70 px-3 py-3 text-center">
+              <div class="text-wire mb-1">Status</div>
+              <div class="font-semibold text-acid">Accepting briefs</div>
+            </div>
+            <div class="border border-wire bg-ink/70 px-3 py-3 text-center">
+              <div class="text-wire mb-1">Timezone</div>
+              <div class="font-semibold text-code">UTC - 5</div>
+            </div>
+            <div class="border border-wire bg-ink/70 px-3 py-3 text-center">
+              <div class="text-wire mb-1">Response</div>
+              <div class="font-semibold text-glitch">48 hrs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
-  </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
-    integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
-    crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-fQybjgWLrvvRgtW6bFlB7jaZrFsaBXjsOMm/tB9LTS58ONXgqbR9W8oWht/amnpF"
-    crossorigin="anonymous"></script>
-  <script src="appdoc.js"></script>
+  <script>
+    const animatedElements = document.querySelectorAll('[data-animate]');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove('opacity-0', 'translate-y-6', 'scale-95');
+          entry.target.classList.add('opacity-100', 'translate-y-0', 'scale-100');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+
+    animatedElements.forEach((el, index) => {
+      el.style.transitionDelay = el.dataset.delay || `${index * 60}ms`;
+      revealObserver.observe(el);
+    });
+
+    const scrollBar = document.getElementById('scroll-bar');
+    const scrollPercentage = document.getElementById('scroll-percentage');
+
+    const updateScrollTelemetry = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
+      const percentage = Math.round(progress * 100);
+
+      if (scrollBar) {
+        scrollBar.style.width = `${percentage}%`;
+      }
+
+      if (scrollPercentage) {
+        scrollPercentage.textContent = `${percentage}% traversed`;
+      }
+    };
+
+    updateScrollTelemetry();
+    window.addEventListener('scroll', updateScrollTelemetry, { passive: true });
+    window.addEventListener('resize', updateScrollTelemetry);
+  </script>
 </body>
-
 </html>
